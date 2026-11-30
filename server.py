@@ -53,7 +53,7 @@ def login():
         session['GAMEVERSION'] = request.form['GAMEVERSION']
         print("[LOGIN] USERID:", request.form['USERID'])
         print("[LOGIN] GAMEVERSION:", request.form['GAMEVERSION'])
-        return redirect("/play.html")
+        return redirect("/ruffle.html")
     # Login page
     if request.method == 'GET':
         saves_info = all_saves_info()
@@ -100,7 +100,11 @@ def ruffle():
 def new():
     session['USERID'] = new_village()
     session['GAMEVERSION'] = "SocialEmpires0926bsec.swf"
-    return redirect("play.html")
+    return redirect("ruffle.html")
+
+@app.route("/ruffle/<path:path>")
+def ruffle_files(path):
+    return send_from_directory(TEMPLATES_DIR + "/ruffle", path)
 
 @app.route("/crossdomain.xml")
 def crossdomain():
@@ -146,15 +150,15 @@ def static_assets_loader(path):
             URL = f"https://static.socialpointgames.com/static/socialempires/assets/{path}"
             try:
                 response = urllib.request.urlretrieve(URL, f"{BASE_DIR}/download_assets/assets/{path}")
-            except urllib.error.HTTPError:
+            except Exception:
                 return ("", 404)
 
             print(f"====== DOWNLOADED ASSET: {URL}")
-            return send_from_directory("{BASE_DIR}/download_assets/assets", path)
+            return send_from_directory(f"{BASE_DIR}/download_assets/assets", path)
         else:
             # Use downloaded CDN asset
             print(f"====== USING EXTERNAL: download_assets/assets/{path}")
-            return send_from_directory("{BASE_DIR}/download_assets/assets", path)
+            return send_from_directory(f"{BASE_DIR}/download_assets/assets", path)
     else:
         # Use provided asset
         return send_from_directory(ASSETS_DIR, path)

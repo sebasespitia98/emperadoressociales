@@ -1,0 +1,53 @@
+SOCIAL EMPIRES EN TU COMPUTADOR (versión de pruebas)
+=====================================================
+
+QUÉ NECESITAS
+- Windows 10 u 11.
+- Python 3 (https://www.python.org/downloads/). Al instalarlo marca "Add Python to PATH".
+
+CÓMO JUGAR
+1. Doble clic en INICIAR_JUEGO.bat.
+2. Se abre una ventana negra (el servidor) y unos segundos después el navegador Edge.
+   No cierres la ventana negra mientras juegas.
+3. En la página elige tu imperio (o crea uno nuevo) y entra.
+   El juego corre con Ruffle, que viene incluido: no necesitas Flash ni internet.
+4. Si el juego muestra un botón redondo de "play", haz clic en él.
+5. Para apagar, cierra la ventana negra.
+
+También puedes abrir http://127.0.0.1:5050 en cualquier navegador mientras el servidor esté encendido.
+La versión con Flash (si tienes un navegador con Flash) sigue en http://127.0.0.1:5050/play.html
+
+CÓMO MODIFICAR EL JUEGO
+Después de cada cambio, cierra la ventana negra y vuelve a abrir INICIAR_JUEGO.bat.
+
+1) Personajes, edificios, precios, vida, ataque, nombres -> MODS (archivos .json)
+   - Los mods están en la carpeta "mods".
+   - Para activar uno, escribe su nombre (sin .json) en mods\mods.txt.
+     Si una línea empieza con #, ese mod está desactivado.
+   - Mod de ejemplo incluido: mods\mi_mod_ejemplo.json
+       * Renombra "Villager I" a "Aldeano" y "Aldeana"  (cambiar algo que ya existe)
+       * Agrega "Dragón de prueba" a la tienda: cuesta 500 de oro, nivel 1,
+         2000 de vida y 60 de ataque, con el dibujo del Dragón furioso (agregar algo nuevo)
+   - Los datos originales de cada objeto están en config\game_config_20120826.json (lista "items").
+     Campos útiles: name (nombre), cost y cost_type (g=oro, c=dinero premium, f=comida,
+     w=madera, s=piedra), life (vida), attack (ataque), velocity (velocidad),
+     attack_range (alcance), min_level (nivel mínimo), in_store (1 = aparece en la tienda),
+     img_name (qué dibujo usa, de la carpeta assets\buildingsprites).
+
+2) Dibujos (personajes, árboles, rocas, flores, edificios) -> assets\buildingsprites
+   - Cada objeto usa el archivo .swf cuyo nombre está en su "img_name".
+   - Para cambiar un dibujo: reemplaza ese .swf por otro con el mismo nombre
+     (guarda una copia del original antes), o en un mod cambia "img_name" para que use otro dibujo.
+   - Las miniaturas de la tienda están en assets\buildingthumbs (.jpg con el mismo nombre).
+
+3) Tu aldea guardada -> carpeta "saves" (un .json por imperio). Haz copia antes de editarla.
+
+QUÉ CAMBIÓ ESTE KIT RESPECTO AL REPOSITORIO ORIGINAL
+- server.py: al entrar abre la versión con Ruffle; sirve Ruffle desde la carpeta templates\ruffle;
+  y si falta un archivo del juego responde "no encontrado" en vez de dar error.
+- templates\ruffle.html: usa el Ruffle incluido y arranca solo.
+- templates\ruffle\: Ruffle 0.8.0 (licencias MIT y Apache incluidas).
+- mods\mi_mod_ejemplo.json y mods\mods.txt: el mod de ejemplo.
+- INICIAR_JUEGO.bat y este LEEME_ES.txt.
+
+Los dibujos y la música del juego son de Social Point: úsalos solo para pruebas privadas.

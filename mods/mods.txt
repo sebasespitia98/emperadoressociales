@@ -3,3 +3,5 @@
 # If a line starts with #, it is ignored
 
 # mod_venzkaizer
+# Mod de ejemplo: renombra los aldeanos y agrega un "Dragón de prueba" en la tienda
+mi_mod_ejemplo
